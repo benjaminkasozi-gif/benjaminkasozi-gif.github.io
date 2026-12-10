@@ -3551,6 +3551,80 @@
   .sq-tr thead th{ border-top:0; font-family:"IBM Plex Mono", monospace; font-weight:400; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); }
   .sq-tr th:first-child, .sq-tr td:first-child{ text-align:left; } .sq-tr tbody th{ font-weight:500; }
   .sq-foot{ margin:1.2rem 0 0; max-width:78ch; font-size:0.7rem; line-height:1.6; color:var(--text-muted); }
+
+  /* ===== r620: internship page and visual refinement ===== */
+  .sy section{ padding-block:clamp(2.75rem,6vw,4.75rem); background:none; }
+  .sy section:nth-of-type(even){ background:var(--surface-2); }
+  .sy-hero{ position:relative; overflow:hidden; padding:clamp(3.5rem,10vw,7.5rem) 0 clamp(2.5rem,6vw,4rem); border-bottom:1px solid var(--line); }
+  .sy-hero > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.42; }
+  .sy-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--paper) 18%, color-mix(in srgb, var(--paper) 55%, transparent) 70%, color-mix(in srgb, var(--paper) 25%, transparent)), linear-gradient(to top, var(--paper), transparent 55%); }
+  .sy-hero .wrap{ position:relative; z-index:1; }
+  .sy-credit{ position:absolute; right:0.8rem; bottom:0.5rem; z-index:1; font-size:0.56rem; letter-spacing:0.04em; color:var(--text-muted); }
+  .sy-eye{ font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); }
+  .sy-hero h1{ font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase; font-size:clamp(4rem,2rem + 10vw,9rem); line-height:0.86; margin:0.8rem 0 0.4rem; }
+  .sy-role-t{ font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.02em; font-size:clamp(1.4rem,1rem + 1.8vw,2.2rem); color:var(--text); }
+  .sy-meta{ display:flex; flex-wrap:wrap; gap:1rem 2.6rem; margin:2.2rem 0 0; padding-top:1.2rem; border-top:1px solid var(--line); }
+  .sy-meta dt{ font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); } .sy-meta dd{ margin:0.2rem 0 0; font-size:0.82rem; }
+  .sy-grid{ display:grid; grid-template-columns:minmax(0,19rem) minmax(0,1fr); gap:1.5rem 3.5rem; align-items:start; }
+  @media (max-width:860px){ .sy-grid{ grid-template-columns:minmax(0,1fr); } }
+  .sy-h > span{ font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); }
+  .sy-h h2{ font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase; font-size:clamp(2rem,1.3rem + 2vw,3rem); line-height:0.98; margin:0.5rem 0 0; }
+  .sy-h p{ margin:0.9rem 0 0; color:var(--text-muted); font-size:0.92rem; line-height:1.6; max-width:40ch; }
+  .sy-b{ min-width:0; display:grid; gap:1.4rem; }
+  .sy-lede{ font-size:clamp(1.1rem,1rem + 0.5vw,1.35rem); line-height:1.6; max-width:56ch; }
+  .sy-note{ font-size:0.68rem; line-height:1.6; color:var(--text-muted); max-width:70ch; }
+  .sy-key{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+  @media (max-width:620px){ .sy-key{ grid-template-columns:minmax(0,1fr); } }
+  .sy-key li{ border-top:2px solid var(--line); padding-top:0.8rem; display:grid; gap:0.4rem; justify-items:start; align-content:start; }
+  .sy-key li.is-c{ border-top-color:var(--accent); } .sy-key li.is-a{ border-top-color:var(--warn); } .sy-key li.is-o{ border-top-color:var(--text-muted); }
+  .sy-key b{ font-family:"Barlow Condensed", sans-serif; font-weight:800; font-size:3.4rem; line-height:1; }
+  .sy-key li > span:last-child{ color:var(--text-muted); font-size:0.86rem; line-height:1.5; }
+  .sy-role{ display:inline-flex; align-items:center; gap:0.45rem; font-family:"IBM Plex Mono", monospace; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; white-space:nowrap; }
+  .sy-role i{ font-style:normal; font-size:0.8rem; }
+  .sy-role.is-c{ color:var(--accent); } .sy-role.is-a{ color:var(--warn); } .sy-role.is-o{ color:var(--text-muted); }
+  .sy-list{ list-style:none; margin:0; padding:0; }
+  .sy-list li{ display:grid; grid-template-columns:8rem minmax(0,1fr); gap:0.3rem 1.2rem; align-items:baseline; padding:1rem 0.5rem; border-top:1px solid var(--line); font-size:1.02rem; line-height:1.55; transition:background .2s ease; }
+  .sy-list li:last-child{ border-bottom:1px solid var(--line); }
+  .sy-list li:hover{ background:color-mix(in srgb, var(--accent) 6%, transparent); }
+  @media (max-width:520px){ .sy-list li{ grid-template-columns:minmax(0,1fr); } }
+  .sy-learn{ display:grid; }
+  .sy-learn article{ padding:1.5rem 0; border-top:1px solid var(--line); display:grid; gap:0.9rem; }
+  .sy-learn article:first-child{ border-top:0; padding-top:0; }
+  .sy-learn h3{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.55rem; line-height:1.15; text-transform:uppercase; }
+  .sy-learn dl{ margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+  @media (max-width:720px){ .sy-learn dl{ grid-template-columns:minmax(0,1fr); gap:0.7rem; } }
+  .sy-learn dt{ font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:0.3rem; }
+  .sy-learn dd{ margin:0; font-size:0.9rem; line-height:1.55; color:var(--text-muted); }
+  .sy-ref{ font-size:1.05rem; line-height:1.75; max-width:64ch; }
+  .sy-sub{ font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-top:0.8rem; }
+  .sy-links{ display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.6rem; }
+  .sy-links a, .sy-go{ text-decoration:none; }
+  .sy-go{ margin-top:1.4rem; justify-self:start; width:max-content; max-width:100%; }
+
+  #sy-teaser{ padding-block:0 clamp(2rem,5vw,3.5rem); }
+  .sy-tease{ display:grid; gap:0.6rem; padding:2rem 0; border-top:2px solid var(--accent); border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+  .sy-tease-t{ font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase; font-size:clamp(2rem,1.2rem + 3vw,3.6rem); line-height:0.98; max-width:22ch; }
+  .sy-tease-go{ font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
+  .sy-tease:hover .arrow{ transform:translateX(5px); }
+
+  /* refinement: squarer panels and larger section headings */
+  .project-card, .exp-card, .exp-card-big, .phase-card, .question-card, .lab-promo-card, .athlete-select-card, .gallery-item, .bs-step, .sq-p, .sq-card, .sq-tile, .sq-chip, .sq-k, .bv, .bv-kpis div, .al-col, .cr-col, .cr-scope, .pj-prov, .tl-card, .ta-fig, .next-feature{ border-radius:4px !important; }
+  .section-head h2{ font-size:clamp(2.5rem, 1.5rem + 3.4vw, 4.25rem); line-height:0.98; }
+  .cr-col{ background:transparent; border-width:2px 0 0; padding-inline:0; }
+  .cr-col.is-held{ border-top-color:var(--accent); } .cr-col.is-doing{ border-top-color:var(--warn); } .cr-col.is-next{ border-style:dashed none none; border-top-color:var(--text-muted); }
+  .cr-col li{ padding-inline:0; }
+  /* seven nav items: wider header bar, shorter brand, menu button on narrower screens */
+  header.site .site-bar{ max-width:1340px; }
+  @media (max-width:1439px){ header.site .brand-sub{ display:none; } }
+  @media (max-width:1099px){
+    header.site .site-nav{ display:none; }
+    header.site .nav-toggle{ display:inline-flex; }
+    header.site .header-actions{ margin-left:auto; border-left:none; padding-left:0; }
+    header.site .header-actions .nav-cv-btn{ display:none; }
+    header.site.menu-open .mobile-nav{ display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; padding:0.5rem clamp(1.25rem,4vw,2.5rem) 1.25rem; background:var(--paper); border-bottom:1px solid var(--line); }
+    header.site .mobile-nav .nav-link, header.site .mobile-nav .nav-cv-btn{ display:block; padding:0.95rem 0; font-size:0.8rem; border-bottom:1px solid var(--line); text-align:left; width:100%; }
+  }
+  @media (max-width:620px){ .sy-credit{ position:relative; display:block; right:auto; bottom:auto; margin:1.5rem 0 -1.5rem; padding-inline:clamp(1.25rem,4vw,2.5rem); line-height:1.6; } }
 </style>
 <script type="application/ld+json">
 {
@@ -7477,7 +7551,7 @@ function bkRefsPolish(){
   bkPjUpgrade = function(){ pu(); bkRefsPolish(); if (!window.__bkRefMo && window.MutationObserver) { window.__bkRefMo = new MutationObserver(wire); window.__bkRefMo.observe(document.body, { childList:true, subtree:true }); } };
 })();
 
-/* ===== r611: credentials and scope, rugby data provenance, internship applied-learning section with a VBT demonstration ===== */
+/* ===== r611: credentials and scope, rugby data provenance, applied-learning content and VBT demonstration ===== */
 function bkPlWeek(){
   var start = new Date(2026, 9, 19), end = new Date(2027, 0, 22, 23, 59, 59), now = new Date(), WEEK = 7 * 86400000, total = Math.ceil((end - start) / WEEK);
   if (now < start) return { n:0, total:total, label:'Starts 19 October 2026' };
@@ -7623,26 +7697,9 @@ function bkvBind(root){
   root.querySelector('#bv-int').addEventListener('change', function(){ S.intent = +this.value; go(); });
   go();
 }
-function bkAppliedLearning(){
-  var pl = document.getElementById('placement'); if (!pl || document.getElementById('applied-learning')) return;
-  var wk = bkPlWeek();
-  function list(a){ return '<ul>' + a.map(function(x){ return '<li>' + bkaEsc(x) + '</li>'; }).join('') + '</ul>'; }
-  function pairs(a){ return '<dl class="al-dl">' + a.map(function(x){ return '<div><dt>' + bkaEsc(x[0]) + '</dt><dd>' + bkaEsc(x[1]) + '</dd></div>'; }).join('') + '</dl>'; }
-  var el = document.createElement('section'); el.id = 'applied-learning'; el.className = 'reveal in-view';
-  el.innerHTML = '<div class="wrap"><div class="section-head"><div class="eyebrow">Sydney FC internship · ' + wk.label.toLowerCase() + '</div><h2>Professional Experience &amp; Applied Learning</h2></div>' +
-    '<p class="al-lede">What I do on placement, what it is teaching me, and how I would reason with it. Shared at a general level: club information, athlete data and internal methods stay confidential. Where I show an example, it is a labelled educational demonstration with invented numbers.</p>' +
-    '<div class="al-block"><div class="al-n mono">1 · Practical involvement</div><div class="al-b"><p class="al-sub">The testing, preparation and performance-support work I have assisted with.</p><div class="al-cols">' + BK_AL.involve.map(function(g){ return '<div class="al-col"><h4 class="mono">' + bkaEsc(g.t) + '</h4>' + list(g.i) + '</div>'; }).join('') + '</div></div></div>' +
-    '<div class="al-block"><div class="al-n mono">2 · Technical learning</div><div class="al-b"><p class="al-sub">Equipment, protocols and monitoring concepts I have been exposed to, in my own words.</p>' + pairs(BK_AL.learn) + '</div></div>' +
-    '<div class="al-block"><div class="al-n mono">3 · Applied reasoning</div><div class="al-b"><p class="al-sub">I conducted a velocity-based session for the goalkeepers. This demonstration is separate from that session and from any club data. It shows how I would use bar-speed feedback to decide on load and when to stop a set.</p>' + bkvBuild() + '</div></div>' +
-    '<div class="al-block"><div class="al-n mono">4 · Professional development</div><div class="al-b">' + pairs(BK_AL.pro) + '</div></div>' +
-    '<div class="al-block"><div class="al-n mono">5 · Reflection: university theory and professional practice</div><div class="al-b">' + BK_AL.reflect.map(function(t){ return '<p class="al-p">' + bkaEsc(t) + '</p>'; }).join('') + '<p class="al-scope mono">I assist and observe under supervision. Prescription and clinical decisions stay with the qualified staff.</p></div></div></div>';
-  pl.parentNode.insertBefore(el, pl.nextSibling);
-  bkvBind(el.querySelector('#vbt-demo'));
-  if (typeof BK_SEC_PAGE !== 'undefined') BK_SEC_PAGE['applied-learning'] = 'experience';
-}
 (function(){
   var pu = bkPjUpgrade;
-  bkPjUpgrade = function(){ pu(); bkCredentials(); bkRugbyProv(); bkAppliedLearning(); };
+  bkPjUpgrade = function(){ pu(); bkCredentials(); bkRugbyProv(); };
 })();
 
 /* ===== r612: squad monitoring dashboard, simulated data for a fictional professional football squad ===== */
@@ -7819,6 +7876,100 @@ function bkSquad(){
 (function(){
   var pu = bkPjUpgrade;
   bkPjUpgrade = function(){ pu(); bkSquad(); };
+})();
+
+/* ===== r620: dedicated internship page (#sydney-fc): observed / assisted / conducted, learnings, reflections ===== */
+var BK_ROLE = { o:['Observed', '○', 'I watched staff deliver it.'], a:['Assisted', '◐', 'I supported the work under staff direction or supervision.'], c:['Conducted', '●', 'I carried it out myself.'] };
+var BK_SY = [
+  { id:'sy-testing', n:'01', t:'Testing and monitoring', items:[
+    ['c', 'Player hydration monitoring.'],
+    ['o', 'Lower-body testing led by the head of sport science: single-leg jumps, and hamstring and adductor testing.'] ] },
+  { id:'sy-sc', n:'02', t:'Strength and conditioning', items:[
+    ['c', 'A velocity-based training session for the goalkeepers.'],
+    ['a', 'Set up the gym for movement preparation, pre-training activation and prehab.'],
+    ['a', 'Set up the gym for a unilateral program for five athletes.'],
+    ['o', 'A prehab session prepared and led by the strength and conditioning coach.'],
+    ['o', 'A unilateral-focused gym session delivered to the whole squad.'],
+    ['o', 'Prehab and activation work, and a strength session focused on the upper body and core.'] ] },
+  { id:'sy-rehab', n:'03', t:'Rehabilitation and return to play', note:'All observation. I did not assess, treat or prescribe.', items:[
+    ['o', 'The rehabilitation protocol for a player returning to sport after a hamstring injury.'],
+    ['o', 'The rehabilitation protocol for a player returning to sport after an ankle injury.'] ] },
+  { id:'sy-practical', n:'04', t:'Practical contributions', items:[
+    ['a', 'Prepared post-training nutrition and protein shakes for the players.'],
+    ['a', 'Administered vitamins and supplements to players under staff supervision.'],
+    ['a', 'Set up the pitch ahead of training.'] ] }
+];
+var BK_SY_LEARNED = [
+  ['How staff read athlete monitoring data', 'Hydration monitoring, and lower-body testing led by sport science.', 'A result means more against the athlete’s own history and the week’s plan than on its own.', 'How staff weigh monitoring data day to day.'],
+  ['How testing results can shape training', 'Jump, hamstring and adductor testing, and a velocity-based session with the goalkeepers.', 'A change should be bigger than normal test noise before it changes a program.', 'How a test result changes the following week’s training.'],
+  ['How S&C and sport science fit together', 'Sport science testing, and strength coaches running prehab and unilateral sessions, in the same environment.', 'Testing informs the program, and the program creates the next set of data.', 'How the two departments hand information to each other.'],
+  ['How hydration and training demands are monitored', 'I conducted hydration monitoring and watched squad training from the sideline.', 'Monitoring is only useful when it is consistent: the same method, at the same point in the day.', 'How monitoring changes around heat, match days and heavier weeks.'],
+  ['How practitioners communicate across departments', 'Strength and conditioning, sport science and rehabilitation work around the same squad.', 'Shared, plain language and a clear picture of each athlete’s plan reduce mixed messages.', 'How return-to-training decisions are agreed between medical and performance staff.']
+];
+function bksyRole(k){ var r = BK_ROLE[k]; return '<span class="sy-role is-' + k + '"><i aria-hidden="true">' + r[1] + '</i>' + r[0] + '</span>'; }
+function bksyHead(n, t, note){ return '<div class="sy-h"><span class="mono">' + n + '</span><h2>' + t + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '</div>'; }
+function bksyBlock(id, head, body, cls){ return '<section class="sy-s' + (cls ? ' ' + cls : '') + '" id="' + id + '"><div class="wrap sy-grid">' + head + '<div class="sy-b">' + body + '</div></div></section>'; }
+function bksyPairs(a){ return '<dl class="al-dl">' + a.map(function(x){ return '<div><dt>' + bkaEsc(x[0]) + '</dt><dd>' + bkaEsc(x[1]) + '</dd></div>'; }).join('') + '</dl>'; }
+function bkSydneyHtml(){
+  var wk = bkPlWeek(), img = (typeof BK_BREAK_DATA !== 'undefined' && BK_BREAK_DATA.football) || 'break-football.jpg';
+  var all = []; BK_SY.forEach(function(g){ all = all.concat(g.items); });
+  var count = function(k){ return all.filter(function(x){ return x[0] === k; }).length; };
+  var out = '<header class="sy-hero" id="sy-overview"><img src="' + img + '" alt="" aria-hidden="true"><div class="wrap">' +
+    '<p class="sy-eye mono">Professional experience · ' + wk.label.toLowerCase() + '</p><h1>Sydney FC</h1><p class="sy-role-t">Sport Science Internship</p>' +
+    '<dl class="sy-meta mono"><div><dt>Dates</dt><dd>19 Oct 2026 – 22 Jan 2027</dd></div><div><dt>Length</dt><dd>14 weeks</dd></div><div><dt>Setting</dt><dd>Professional football performance department</dd></div><div><dt>Supervision</dt><dd>Under club performance staff</dd></div></dl></div>' +
+    '<span class="sy-credit mono">Stock photograph: Izuddin Helmi Adnan / Unsplash. Not taken on placement.</span></header>';
+  out += bksyBlock('sy-role-key', bksyHead('Overview', 'My responsibilities'),
+    '<p class="sy-lede">I support the performance staff with session preparation, player support and monitoring, and I learn by watching how they plan and make decisions. Every item on this page is marked with what my part actually was.</p>' +
+    '<ul class="sy-key">' + ['o', 'a', 'c'].map(function(k){ return '<li class="is-' + k + '"><b>' + count(k) + '</b>' + bksyRole(k) + '<span>' + BK_ROLE[k][2] + '</span></li>'; }).join('') + '</ul>' +
+    '<p class="sy-note mono">Counts are entries on this page, not hours. Club information, athlete data and internal methods stay confidential.</p>');
+  BK_SY.forEach(function(g){
+    out += bksyBlock(g.id, bksyHead(g.n, g.t, g.note), '<ul class="sy-list">' + g.items.map(function(x){ return '<li>' + bksyRole(x[0]) + '<span>' + bkaEsc(x[1]) + '</span></li>'; }).join('') + '</ul>');
+  });
+  out += bksyBlock('sy-technical', bksyHead('05', 'Technical knowledge developed', 'Concepts I have been exposed to, in my own words.'), bksyPairs(BK_AL.learn));
+  out += bksyBlock('sy-learned', bksyHead('06', 'What I’ve learned in a professional performance environment', 'What I saw, the principle I take from it, and what I am still working out.'),
+    '<div class="sy-learn">' + BK_SY_LEARNED.map(function(x){ return '<article><h3>' + bkaEsc(x[0]) + '</h3><dl><div><dt class="mono">Seen on placement</dt><dd>' + bkaEsc(x[1]) + '</dd></div><div><dt class="mono">What I take from it</dt><dd>' + bkaEsc(x[2]) + '</dd></div><div><dt class="mono">Still learning</dt><dd>' + bkaEsc(x[3]) + '</dd></div></dl></article>'; }).join('') + '</div>');
+  out += bksyBlock('applied-learning', bksyHead('07', 'A worked example', 'An anonymised, invented example of how I would use bar-speed feedback. It is separate from the session I ran and from any club data.'), bkvBuild());
+  out += bksyBlock('sy-reflect', bksyHead('08', 'Reflections and key learnings'),
+    BK_AL.reflect.map(function(t){ return '<p class="sy-ref">' + bkaEsc(t) + '</p>'; }).join('') + '<h3 class="sy-sub mono">Professional development</h3>' + bksyPairs(BK_AL.pro) +
+    '<p class="sy-links"><a class="btn btn-primary" href="#next">Read the week-by-week log <span class="arrow">→</span></a><a class="btn" href="#experience">All experience</a></p>');
+  return out;
+}
+function bkSydneyPage(){
+  BK_PAGE_EL.sydney = 'page-sydney';
+  BK_TITLES.sydney = 'Sydney FC Internship | Benjamin Kasozi';
+  ['sydney-fc', 'applied-learning', 'sy-overview', 'sy-role-key', 'sy-testing', 'sy-sc', 'sy-rehab', 'sy-practical', 'sy-technical', 'sy-learned', 'sy-reflect'].forEach(function(id){ BK_SEC_PAGE[id] = 'sydney'; });
+  document.querySelectorAll('header.site .site-nav, header.site .mobile-nav').forEach(function(nav){
+    if (nav.querySelector('a[href="#sydney-fc"]')) return;
+    var ex = nav.querySelector('a[href="#experience"]'); if (!ex) return;
+    var a = document.createElement('a'); a.className = 'nav-link'; a.href = '#sydney-fc'; a.textContent = 'Internship';
+    nav.insertBefore(a, ex);
+  });
+  var main = document.getElementById('main');
+  if (!main || !document.getElementById('page-home') || document.getElementById('page-sydney')) return;
+  var pg = document.createElement('div'); pg.id = 'page-sydney'; pg.className = 'bk-page'; pg.hidden = true;
+  main.insertBefore(pg, document.getElementById('page-athlete-tool') || null);
+  pg.appendChild(bkCrumb('Internship'));
+  var body = document.createElement('div'); body.className = 'sy'; body.innerHTML = bkSydneyHtml(); pg.appendChild(body);
+  bkvBind(pg.querySelector('#vbt-demo'));
+}
+function bkSydneyLinks(){
+  if (typeof BK_PLAT !== 'undefined') { BK_PLAT.sydney = [['Overview', '#sy-overview'], ['Experience', '#sy-testing'], ['Learned', '#sy-learned'], ['Example', '#applied-learning'], ['Reflection', '#sy-reflect']]; BK_PLAT_NAME.sydney = 'Internship'; if (window.__bkPage === 'sydney' && typeof bkPlatBuild === 'function') bkPlatBuild(); }
+  var pl = document.getElementById('placement');
+  if (pl && !document.getElementById('sy-teaser')) {
+    var el = document.createElement('section'); el.id = 'sy-teaser'; el.className = 'reveal in-view';
+    el.innerHTML = '<div class="wrap"><a class="sy-tease" href="#sydney-fc"><span class="sy-eye mono">Sydney FC · Sport Science Internship</span><span class="sy-tease-t">What I observed, assisted with and conducted</span><span class="sy-tease-go mono">Open the internship page <span class="arrow">→</span></span></a></div>';
+    pl.parentNode.insertBefore(el, pl.nextSibling);
+    BK_SEC_PAGE['sy-teaser'] = 'experience';
+  }
+  var nx = document.querySelector('#next .next-body');
+  if (nx && !nx.querySelector('.sy-go')) { var a = document.createElement('a'); a.className = 'btn btn-primary sy-go'; a.href = '#sydney-fc'; a.innerHTML = 'Open the internship page <span class="arrow">→</span>'; var st = nx.querySelector('.next-status-row'); if (st) st.insertAdjacentElement('beforebegin', a); else nx.appendChild(a); }
+}
+(function(){
+  var ab = bkAboutPage; bkAboutPage = function(){ ab(); bkSydneyPage(); };
+  var ri = bkRouteInfo; bkRouteInfo = function(){ if ((window.location.hash || '').replace(/^#\/?/, '') === 'sydney-fc') return { page:'sydney', target:null }; return ri(); };
+  var ink = bkInkId; bkInkId = function(){ return window.__bkPage === 'sydney' ? 'sydney-fc' : ink(); };
+  var fl = bkFloatNav; bkFloatNav = function(){ fl(); if (window.__bkPage === 'sydney') { var a = document.querySelector('#float-nav a[data-for="experience"]'); if (a) a.classList.add('active'); } };
+  var pu = bkPjUpgrade; bkPjUpgrade = function(){ pu(); bkSydneyLinks(); };
 })();
 
 function bkInitExtras(){
