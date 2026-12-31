@@ -3729,6 +3729,12 @@
     #page-home .hero .hero-subline{ order:5; }
   }
   @media (max-width:860px){ header.site.menu-open .mobile-nav .nav-cv-btn{ text-align:center; padding:1rem 1.2rem; flex:none; } }
+
+  /* ===== r660: email address under the contact button ===== */
+  .bk-mail{ display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem 1rem; margin-top:1rem; font-size:0.95rem; }
+  .bk-mail-a{ overflow-wrap:anywhere; user-select:all; }
+  .bk-mail-c{ font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; min-height:36px; padding:0.3rem 0.8rem; border:1px solid var(--line); border-radius:999px; background:transparent; color:inherit; cursor:pointer; }
+  .bk-mail-s{ font-size:0.68rem; color:var(--accent); }
 </style>
 <script type="application/ld+json">
 {
@@ -8536,6 +8542,35 @@ function bkmaLimits(){
   var ab = bkAboutPage; bkAboutPage = function(){ ab(); bkmaPage(); };
   var pu = bkPjUpgrade; bkPjUpgrade = function(){ pu(); bkmaLinks(); };
   var li = bklInit; bklInit = function(){ li(); bkmaLimits(); };
+})();
+
+/* ===== r660: "Get in touch" opens a ready-addressed email, with the address shown as a fallback ===== */
+function bkMailUp(){
+  var btn = document.querySelector('footer a.foot-btn-p[href^="mailto:"], .site-foot a.foot-btn-p[href^="mailto:"]');
+  if (!btn) return;
+  var addr = btn.getAttribute('href').slice(7).split('?')[0];
+  if (!addr) return;
+  btn.setAttribute('href', 'mailto:' + addr + '?subject=' + encodeURIComponent('Enquiry from your portfolio'));
+  var row = btn.parentNode;
+  if (document.getElementById('bk-mail-line')) return;
+  var p = document.createElement('p'); p.id = 'bk-mail-line'; p.className = 'bk-mail';
+  var txt = document.createElement('span'); txt.textContent = addr; txt.className = 'bk-mail-a';
+  var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'bk-mail-c mono'; copy.textContent = 'Copy address';
+  var say = document.createElement('span'); say.className = 'bk-mail-s mono'; say.setAttribute('role', 'status');
+  var pick = function(){
+    var r = document.createRange(); r.selectNodeContents(txt);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    say.textContent = 'Address selected, ready to copy';
+  };
+  copy.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function(){ say.textContent = 'Copied'; }, pick);
+    else pick();
+  });
+  p.appendChild(txt); p.appendChild(copy); p.appendChild(say);
+  row.parentNode.insertBefore(p, row.nextSibling);
+}
+(function(){
+  var pu = bkPjUpgrade; bkPjUpgrade = function(){ pu(); bkMailUp(); window.setTimeout(bkMailUp, 600); };
 })();
 
 function bkInitExtras(){
